@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff1f5">
+  <title>Minik Patiler 🐾</title>
+  <style>
+    :root{--pink:#ff8eae;--deep:#733e59;--cream:#fffaf5;--lav:#f1eaff}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--deep);background:var(--cream)}
+    header{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 3px 18px #733e5910}
+    .logo{font-weight:900;font-size:1.35rem;color:#e76f98}
+    nav a{color:var(--deep);text-decoration:none;margin-left:20px;font-weight:650}
+    .hero{padding:70px 7%;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;background:linear-gradient(130deg,#ffe6ee,#f3eaff)}
+    h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.05;margin:0 0 18px}
+    h1 span{color:#e76f98}
+    .hero p{font-size:1.1rem;line-height:1.7;max-width:560px}
+    .btn{border:0;border-radius:999px;background:#e9789d;color:white;padding:13px 22px;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 8px 20px #e9789d40}
+    .btn:hover{transform:translateY(-2px)}
+    .hero img{width:100%;max-height:390px;object-fit:cover;border-radius:32px;box-shadow:0 18px 45px #733e5925}
+    section{padding:62px 7%}
+    .heading{text-align:center;margin-bottom:30px}
+    .heading h2{font-size:2.2rem;margin:0 0 8px}
+    .heading p{margin:0;color:#98758a}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .cat-card{background:white;border-radius:22px;overflow:hidden;box-shadow:0 8px 28px #733e5910;transition:.2s}
+    .cat-card:hover{transform:translateY(-5px)}
+    .cat-card img{width:100%;height:220px;object-fit:cover;display:block}
+    .cat-card div{padding:18px}
+    .cat-card h3{margin:0 0 7px}
+    .cat-card p{line-height:1.55;margin:0;color:#86677a}
+    .tip{background:var(--lav);border-radius:28px;padding:30px;text-align:center;max-width:850px;margin:auto}
+    .tip p{line-height:1.7}
+    footer{text-align:center;padding:25px;background:#fff;color:#98758a}
+    #surprise{margin-top:16px;font-weight:800;min-height:28px}
+    @media(max-width:750px){header{padding:15px 5%}nav a{margin-left:10px;font-size:.9rem}.hero{grid-template-columns:1fr;padding:48px 6%}.hero img{max-height:280px}.cards{grid-template-columns:1fr}section{padding:48px 6%}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🐾 Minik Patiler</div>
+    <nav><a href="#kediler">Kediler</a><a href="#bakim">Bakım</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Minik patiler,<br><span>büyük mutluluklar!</span></h1>
+        <p>Kedilerin sevimli dünyasına hoş geldin. Biraz mırlama, biraz oyun ve bol bol pati sevgisi burada seni bekliyor. 🐱</p>
+        <button class="btn" onclick="document.querySelector('#kediler').scrollIntoView({behavior:'smooth'})">Kedileri keşfet 🐾</button>
+      </div>
+      <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=85" alt="Sevimli turuncu kedi">
+    </section>
+
+    <section id="kediler">
+      <div class="heading"><h2>Sevimli dostlarımız 😻</h2><p>Her birinin ayrı bir karakteri var!</p></div>
+      <div class="cards">
+        <article class="cat-card">
+          <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=900&q=85" alt="Turuncu kedi">
+          <div><h3>Meraklı Minnoş</h3><p>Her kutunun içine girmeyi ve yeni şeyler keşfetmeyi çok sever.</p></div>
+        </article>
+        <article class="cat-card">
+          <img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?auto=format&fit=crop&w=900&q=85" alt="Sevimli kedi">
+          <div><h3>Uykucu Pamuk</h3><p>Günün büyük bölümünü tatlı uykularla geçiren sakin bir dost.</p></div>
+        </article>
+        <article class="cat-card">
+          <img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=900&q=85" alt="Oyuncu kedi">
+          <div><h3>Oyunbaz Pati</h3><p>Bir oyuncak gördü mü enerjisi bir anda ikiye katlanır!</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="bakim">
+      <div class="tip">
+        <h2>🐈 Kedi bakımının minik sırları</h2>
+        <p>Temiz su, yaşına uygun mama, temiz bir tuvalet, oyun zamanı ve düzenli veteriner kontrolleri kedilerin iyi yaşamına yardımcı olur. Onlara sevgiyle ve sabırla yaklaşmayı unutma.</p>
+        <button class="btn" onclick="surprise()">Pati sürprizi göster ✨</button>
+        <div id="surprise" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <footer>🐾 Minik Patiler — Sevgi dolu bir kedi köşesi 🐾</footer>
+  <script>
+    const messages = [
+      "Bugünün görevi: Bir kediye sevgi ve güven dolu bir yuva dile! 💗",
+      "Miyav! Bugün biraz oyun zamanı! 🧶",
+      "Kediler küçük patileriyle kocaman mutluluklar getirir. 🐾",
+      "Unutma: Her minik dostun sevgiye ve ilgiye ihtiyacı var. 💕"
+    ];
+    function surprise(){
+      document.getElementById("surprise").textContent =
+        messages[Math.floor(Math.random()*messages.length)];
+    }
+  </script>
+</body>
+</html>
